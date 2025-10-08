@@ -13,7 +13,7 @@ Route::get('/pcr', function () {
 });
 Route::get('/mahasiswa/{param1}', [MahasiswaController::class, 'show']) ->name('mahasiswa.show');
 
-Route::get('/home',[HomeController::class,'index']);
+Route::get('/home',[HomeController::class,'index']) ->name('home');
 
 Route::get('/nama/{param1?}', function ($param1 = '') {
     return 'Nama saya: '.$param1;
@@ -30,3 +30,5 @@ Route::get('/about', function(){
 });
 Route::post('question/store', [QuestionController::class, 'store'])
 		->name('question.store');
+
+Route::resource('mhs', MahasiswaController::class);

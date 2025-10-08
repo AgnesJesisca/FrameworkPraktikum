@@ -41,9 +41,12 @@ class QuestionController extends Controller
    $data['nama'] = $request->nama;
    $data['email'] = $request->email;
    $data['pertanyaan'] = $request->pertanyaan;
+   $info = "Terimakasih <b>" . $data['nama'] . "</b>! Pertanyaan ini: <b>" . $data['pertanyaan'] . "</b> akan segera direspon melalui <i>email</i> " . $data['email'];
 
-   return view('home-question-respon', $data);
 
+   //return view('home-question-respon', $data);
+
+   return redirect()->route('home')->with('info', $info);
 
 }
 
