@@ -37,7 +37,7 @@ class UserController extends Controller
     public function edit($id)
     {
         $dataUser = User::findOrFail($id);
-        return view('user.edit', compact('dataUser'));
+        return view('admin.user.edit', compact('dataUser'));
     }
 
     // Update user
