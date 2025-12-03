@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<<<<<<< HEAD
         <title>Laravel</title>
+=======
+        <title>{{ config('app.name', 'Laravel') }}</title>
+>>>>>>> 8acde8d3a6f16fbfd01f6038eeb82589f5fbfdf7
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -19,6 +23,10 @@
             </style>
         @endif
     </head>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8acde8d3a6f16fbfd01f6038eeb82589f5fbfdf7
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
             @if (Route::has('login'))
@@ -115,11 +123,23 @@
                             <a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover:border-white hover:bg-black hover:border-black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal">
                                 Deploy now
                             </a>
+<<<<<<< HEAD
                             <!-- Contoh penggunaan route pada tag href -->
                             <a href="{{ url('nama/Agnes Jesisca/245730105') }}">Klik Disini</a>
                         </li>
                     </ul>
                 </div>
+=======
+<h1 class="mb-1 font-medium">Let's get started</h1>
+
+<!-- Contoh penggunaan route pada tag href -->
+<a href="{{ route('mahasiswa.show') }}">Klik Disini</a> 
+
+                        </li>
+                    </ul>
+                </div>
+                
+>>>>>>> 8acde8d3a6f16fbfd01f6038eeb82589f5fbfdf7
                 <div class="bg-[#fff2f2] dark:bg-[#1D0002] relative lg:-ml-px -mb-px lg:mb-0 rounded-t-lg lg:rounded-t-none lg:rounded-r-lg aspect-[335/376] lg:aspect-auto w-full lg:w-[438px] shrink-0 overflow-hidden">
                     {{-- Laravel Logo --}}
                     <svg class="w-full text-[#F53003] dark:text-[#F61500] transition-all translate-y-0 opacity-100 max-w-none duration-750 starting:opacity-0 starting:translate-y-6" viewBox="0 0 438 104" fill="none" xmlns="http://www.w3.org/2000/svg">

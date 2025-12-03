@@ -21,8 +21,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+<<<<<<< HEAD
         'role',
         'profile_picture',
+=======
+>>>>>>> 8acde8d3a6f16fbfd01f6038eeb82589f5fbfdf7
     ];
 
     /**
