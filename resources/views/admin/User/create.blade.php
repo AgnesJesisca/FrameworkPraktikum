@@ -60,11 +60,27 @@
                                     <input name="password_confirmation" type="password" id="password_confirmation" class="form-control" required>
                                 </div>
 
+                                {{-- role --}}
+                                <div class="mb-3">
+                                    <label for="role" class="form-label">role</label>
+                                    <select id="role" name="role" class="form-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="Admin">Admin</option>
+                                        <option value="Pelanggan">Pelanggan</option>
+                                        <option value="Mitra">Mitra</option>
+                                    </select>
+                                </div>
+
                                 {{-- Email --}}
                                 <div class="mb-3">
                                     <label for="email" class="form-label">Email</label>
                                     <input name="email" type="email" id="email" class="form-control" required>
                                 </div>
+                                <div class="mb-3">
+                                    <label for="profile_picture" class="form-label">Profile Picture</label>
+                                    <input name="profile_picture" type="file" id="profile_picture" class="form-control">
+                                </div>
+
 
                                 {{-- Buttons --}}
                                 <div class="mt-3">

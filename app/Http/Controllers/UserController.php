@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+
 
 class UserController extends Controller
 {
@@ -26,12 +28,19 @@ class UserController extends Controller
     {
         $data['name'] = $request->name;
         $data['email'] = $request->email;
+        $data['role'] = $request->role;
         $data['password'] = Hash::make($request->password);
+
+        // Tambahan upload foto
+        if ($request->hasFile('profile_picture')) {
+            $data['profile_picture'] = $request->file('profile_picture')->store('profile', 'public');
+        }
 
         User::create($data);
 
         return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
     }
+
 
     // Form edit user
     public function edit($id)
@@ -43,22 +52,29 @@ class UserController extends Controller
     // Update user
     public function update(Request $request, $id)
     {
-        // Cari user berdasarkan ID
         $user = User::findOrFail($id);
 
-        // Update data name dan email
         $user->name = $request->name;
         $user->email = $request->email;
 
-        // Jika password diisi, update dengan hash baru
         if ($request->password) {
             $user->password = Hash::make($request->password);
         }
 
-        // Simpan perubahan
+        // Upload foto
+        if ($request->hasFile('profile_picture')) {
+
+            // Hapus foto lama jika ada
+            if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
+                Storage::disk('public')->delete($user->profile_picture);
+            }
+
+            // Simpan foto baru
+            $user->profile_picture = $request->file('profile_picture')->store('profile', 'public');
+        }
+
         $user->save();
 
-        // Redirect ke halaman index dengan pesan sukses
         return redirect()->route('user.index')->with('success', 'Perubahan Data Berhasil!');
     }
 

@@ -38,7 +38,7 @@
         <div class="col-12 mb-4">
             <div class="card border-0 shadow components-section">
                 <div class="card-body">
-                    <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
+                   <form action="{{ route('user.update', $dataUser->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -65,10 +65,22 @@
                                 placeholder="Kosongkan jika tidak ingin ganti">
                         </div>
 
-                        {{-- Buttons --}}
+                        {{-- Profile Picture --}}
+                        <div class="mb-3">
+                            <label for="profile_picture" class="form-label">Profile Picture</label>
+                            <input name="profile_picture" type="file" class="form-control">
+                        </div>
+
+                        @if ($dataUser->profile_picture)
+                            <div class="mb-3">
+                                <img src="{{ asset('storage/' . $dataUser->profile_picture) }}" width="120" class="rounded">
+                            </div>
+                        @endif
+
                         <button type="submit" class="btn btn-primary">Simpan</button>
                         <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
                     </form>
+
                 </div>
             </div>
         </div>

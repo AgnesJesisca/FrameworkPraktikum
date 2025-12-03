@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\QuestionController;
@@ -41,3 +42,22 @@ Route::resource('pelanggan', PelangganController::class);
 Route::resource('user', UserController::class);
 
 Route::resource('products', ProductsController::class);
+
+Route::post('/pelanggan/upload', [PelangganController::class, 'uploadFiles'])
+    ->name('pelanggan.upload');
+
+Route::post('/pelanggan', [PelangganController::class, 'index'])
+    ->name('pelanggan')
+    ->middleware('checkislogin');
+
+Route::group(['middleware' => ['checkrole:Admin']], function () {
+    Route::resource('user', UserController::class);
+});
+
+Route::delete('/pelanggan/file/{id}', [PelangganController::class, 'deleteFile'])
+    ->name('pelanggan.file.delete');
+
+    //route login
+Route::get('auth', [AuthController::class, 'index']) -> name('auth.index');
+Route::post('auth/login', [AuthController::class, 'login']) -> name('auth.login');
+Route::get('auth/logout', [AuthController::class, 'logout']) -> name('auth.logout');
